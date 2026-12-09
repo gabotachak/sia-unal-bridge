@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.27.2-alpine AS build
+FROM golang:1.27.4-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -13,7 +13,7 @@ RUN CGO_ENABLED=0 go build -ldflags "-X main.version=$GIT_TAG -X main.commit=$GI
 # store y adaptadores con la API, y así no puede quedar desfasado de ella.
 RUN CGO_ENABLED=0 go build -ldflags "-X main.version=$GIT_TAG -X main.commit=$GIT_SHA" -o /out/refresher ./cmd/refresher
 
-FROM alpine:3.24
+FROM alpine:3.25
 # tzdata NO es opcional: sin él, Go no puede resolver TZ=America/Bogota y todo
 # log sale en UTC — 5 horas corridas respecto al cron que lanza los barridos.
 # Medido 2026-08-17: el contenedor decía 08:10 a las 03:10 locales.
